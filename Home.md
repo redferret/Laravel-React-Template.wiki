@@ -17,9 +17,5 @@ composer install
 php artisian migrate --seed
 
 
-### Configurations
-Some things in the template need to be configured for your application. Some areas of interest will be
-* config
-** database.php
 
 
