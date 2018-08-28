@@ -11,6 +11,7 @@ This app uses ReactJS as a front-end technology and uses the Flux design pattern
 5. npm install flux
 
 ### Other steps
+composer install
 php artisian migrate --seed
 
 Once these are installed (Which they should be) You can start working on your app.
