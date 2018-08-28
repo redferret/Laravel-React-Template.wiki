@@ -13,8 +13,8 @@ This app uses ReactJS as a front-end technology and uses the Flux design pattern
 Once these are installed (Which they should be) You can start working on your app.
 
 ### Other steps
-composer install
-php artisian migrate --seed
+1. composer install
+2. php artisian migrate --seed
 
 
 
