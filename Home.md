@@ -19,6 +19,6 @@ Once these are installed (Which they should be) You can start working on your ap
 ### Design Choice
 Even though Blade is a great template engine, it is difficult to use in single page web apps and can still break that UX for your users. Instead, this template uses the bare minimum of Blade to serve what is needed to the front end. ReactJS takes care of everything else.
 
-
+The front end is written in the directory `resources/assets/js/`
 
 
