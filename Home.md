@@ -1,7 +1,7 @@
 Welcome to the Laravel-React-Template wiki!
 
 ### For future reference
-This app uses ReactJS as a front-end technology and uses the Flux design pattern for managing components, actions, and routes.
+This app uses ReactJS as a front-end technology and uses the Flux design pattern for managing components, actions, and routes. The backend is the LAMP stack.
 
 ### Steps (Not needed for this Template) for installing dependencies
 1. php artisan preset react
@@ -12,9 +12,12 @@ This app uses ReactJS as a front-end technology and uses the Flux design pattern
 
 Once these are installed (Which they should be) You can start working on your app.
 
-### Other steps
+### Final steps
 1. composer install
 2. php artisian migrate --seed
+
+### Design Choice
+Even though Blade is a great template engine, it is difficult to use in single page web apps and can still break that UX for your users. Instead, this template uses the bare minimum of Blade to serve what is needed to the front end. ReactJS takes care of everything else.
 
 
 
