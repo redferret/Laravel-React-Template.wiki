@@ -63,7 +63,7 @@ return {
 ```
 Axios allows you to defined the data that is being sent. Axios will "Stringify" this data and send it to the backend. 
 
-So the most complex route you'll see is like the following...
+So the most complex `Router.request` you'll see is like the following...
 ```js
 Axios(Router.request('GET', GET_EXAMPLE_MESSAGE, {
   args: {id: payload.id}
