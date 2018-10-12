@@ -116,6 +116,15 @@ Actions.register(GET_EXAMPLE_MESSAGE, payload => {
 
 ## The RenderManager
 
-This is a simple section. To remove the Blade template stuff I cleaned out each template-out-of-the-box to only return a simple `div` with an id that defined what it was. You can see these in each view.
+This is a simple section. To remove the Blade template stuff I cleaned out each template-out-of-the-box to only return a simple `div` with an id that defines what it was. You can see these in each view.
 The RenderManager will only render what `div` Laravel serves up to the front end.
+
+Most of the time you probably won't need to worry about this but it is in place to expand the Template to have multiple modules in the future.
+
+To register a main component to be rendered you must supply the `id` of the div and the component that will be rendered in it. For example.
+```js
+RenderManager.registerElement('app', <App />);
+```
+If the 'app' id is present in the DOM the component `App` will be rendered in it. This registering can be done in `render.js`.
+
 
