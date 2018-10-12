@@ -29,7 +29,6 @@ There are a couple classes I put in that I'll go over first.
 1. The Router
 2. The AppDispatcher
 3. The RenderManager
-4. Constants
 
 ### The Router
 
@@ -39,10 +38,84 @@ First register your constants. For instance `const GET_ADDRESS = 'get-address'` 
 
 There are examples for Routes, Actions, Stores, and even Components for you to look at.
 
+This project uses `Axios` as an HTTP service rather than Fetch (before it was used as a PoC) When you send a request you want to use the Router via `request` function. This function will prepare everything Axios needs to send an HTTP request. The function signature is `Router.request(type, routeName, requestData)`
+
+`type` is of course `post` `get` `put` etc. your routeName is what you used to register your route in `routes.js`. The `requestData` is slightly more tricky, you need to specify `args` and/or `data` here.
+
+When you register a route you have the following
+```js
+Router.registerRoute(Constants.GET_EXAMPLE_MESSAGE, args => {
+  return `/getExampleMessage/${args.id}`;
+});
+```
+args injects into your URL the thing you need. Maybe an ID or whatever.
+
+`data` is used in the body of your request. It's not part of the URI. 
+
+You can see here
+```js
+return {
+ method: type,
+ url: this.partialRoute(routeName, requestData.args),
+ headers: HEADERS,
+ data: requestData.data
+}
+```
+Axios allows you to defined the data that is being sent. Axios will "Stringify" this data and send it to the backend. 
+
+So the most complex route you'll see is like the following...
+```js
+Axios(Router.request('GET', GET_EXAMPLE_MESSAGE, {
+  args: {id: payload.id}
+  data: {
+   message: 'hello'
+  }
+}))
+.then(checkStatus)
+.then(response => {
+  ExampleStore.setExampleMessage(response.data.message);
+  Actions.finish(payload);
+}).catch(handleError);
+```
+
 ### The AppDispatcher
 There really should only be one dispatcher for a single app. However if your app gets larger (Please wait as I want to be able to scale this Template to have multiple modules).
 
 When you `dispatch` an action to the dispatcher you want to have the following 
 ```js
-
+AppDispatcher.dispatch({
+ action: <The constant that defines your Action i.e. GET_SOMETHING>
+ something: data
+ id: whatever
+ emitOn: [{
+  store: AStore,
+  componentIds: [id1, id2, ... ]
+ }, {
+  store: BStore,
+  componentIds: [id1, id2, ... ]
+ }]
+});
 ```
+I made it so that you can emit on multiple stores and components. Normally you really only need to emit a change on one store and one component, maybe two components. Keep it simple and clean. But this allows you to do so. In many cases you shouldn't need to.
+
+In order for emitOn to work you need to finish your action using `Actions.finish(payload)` in your action.
+Here is an example to remind you of that...
+
+```js
+Actions.register(GET_EXAMPLE_MESSAGE, payload => {
+  Axios(Router.request('GET', GET_EXAMPLE_MESSAGE, {
+    args: {id: payload.id}
+  }))
+  .then(checkStatus)
+  .then(response => {
+    ExampleStore.setExampleMessage(response.data.message);
+    Actions.finish(payload); // <--- FINISH YOUR ACTION, unless you don't want to emit a change on a Store(s)
+  }).catch(handleError);
+});
+```
+
+## The RenderManager
+
+This is a simple section. To remove the Blade template stuff I cleaned out each template-out-of-the-box to only return a simple `div` with an id that defined what it was. You can see these in each view.
+The RenderManager will only render what `div` Laravel serves up to the front end.
+
