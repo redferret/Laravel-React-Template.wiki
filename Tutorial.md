@@ -38,9 +38,9 @@ First register your constants. For instance `const GET_ADDRESS = 'get-address'` 
 
 There are examples for Routes, Actions, Stores, and even Components for you to look at.
 
-This project uses `Axios` as an HTTP service rather than Fetch (before it was used as a PoC) When you send a request you want to use the Router via `request` function. This function will prepare everything Axios needs to send an HTTP request. The function signature is `Router.request(type, routeName, requestData)`
+This project uses `Axios` as an HTTP service rather than Fetch (before it was used as a PoC) When you send a request you want to use the Router via `request` function. This function will prepare everything Axios needs to send an HTTP request. The function signature is `Router.request(type, routeName, requestData, headers)`
 
-`type` is of course `post` `get` `put` etc. your routeName is what you used to register your route in `routes.js`. The `requestData` is slightly more tricky, you need to specify `args` and/or `data` here.
+`type` is of course `post` `get` `put` etc. your routeName is what you used to register your route in `routes.js`. The `requestData` is slightly more tricky, you need to specify `args` and/or `data` here. Headers can remain empty unless you want your own headers. But be sure to always include the X-CSRF-TOKEN to your headers with Laravel. You can get the csrf token using the function `getCSRF` from the Router import. `import { getCSRF } from './router.js'`
 
 When you register a route you have the following
 ```js
