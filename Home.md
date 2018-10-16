@@ -3,16 +3,12 @@ Welcome to the Laravel-React-Template wiki!
 ### For future reference
 This app uses ReactJS as a front-end technology and uses the Flux design pattern for managing components, actions, and routes. The backend is the LAMP stack.
 
-### Steps for installing dependencies for development
+### Steps for setup
 1. npm install
-
-Once these are installed (Which they should be) You can start working on your app.
-
-### Final steps
-1. composer install (or composer update)
-2. create the .env file and update each variable as needed
-3. php artisian key:generate
-4. php artisian migrate --seed
+2. composer install (or composer update)
+3. create the .env file and update each variable as needed
+4. php artisian key:generate
+5. php artisian migrate --seed
 
 ### Design Choice
 Even though Blade is a great template engine, it is difficult to use in single page web applications and can break the UX for users. Instead, this template uses the bare minimum of Blade to serve what is needed to the front end. ReactJS takes care of everything else and even allows multiple modules for ReachJS.
