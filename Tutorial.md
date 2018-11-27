@@ -127,4 +127,13 @@ RenderManager.registerElement('app', <App />);
 ```
 If the 'app' id is present in the DOM the component `App` will be rendered in it. This registering can be done in `render.js`.
 
+You'll notice in the `views` directory the home view is same as the code below
+```php
+@extends('layouts.app')
 
+@section('content')
+<div id='app'></div>
+@endsection
+```
+This view is sent to the client, everything in the app layout will be used for each content section.
+here the 'app' div is present and the render manager will be able to find this div in the DOM. 
